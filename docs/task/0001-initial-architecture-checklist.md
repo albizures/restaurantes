@@ -80,16 +80,16 @@
    3. [x] Tag filter.
 
 ### 5. SEO and content quality
-1. [ ] Add page-level metadata.
-   1. [ ] Title tags.
-   2. [ ] Meta descriptions.
-   3. [ ] Canonical URLs.
-2. [ ] Add structured data where relevant.
-   1. [ ] Restaurant schema.
-   2. [ ] Breadcrumb schema.
-3. [ ] Ensure indexable discovery pages.
-   1. [ ] Generate crawlable links for all major collections.
-   2. [ ] Avoid JS-only routing for core content.
+1. [x] Add page-level metadata.
+   1. [x] Title tags.
+   2. [x] Meta descriptions.
+   3. [x] Canonical URLs.
+2. [x] Add structured data where relevant.
+   1. [x] Restaurant schema.
+   2. [x] Breadcrumb schema.
+3. [x] Ensure indexable discovery pages.
+   1. [x] Generate crawlable links for all major collections.
+   2. [x] Avoid JS-only routing for core content.
 
 ### 6. Performance and delivery
 1. [ ] Prefer static generation for V1 pages.

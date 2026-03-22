@@ -6,12 +6,21 @@ import "../styles/global.css";
 interface Props {
   title: string;
   description?: string;
+  canonicalURL?: string | URL;
+  structuredData?: any;
 }
 
 const {
   title,
   description = "Directorio de restaurantes: descubre lugares increíbles para comer por zona, mall o categoría.",
+  canonicalURL,
+  structuredData,
 } = Astro.props;
+
+// Determine canonical URL if not explicitly provided
+const finalCanonicalURL = canonicalURL 
+  ? new URL(canonicalURL, Astro.site ?? Astro.url) 
+  : new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 ---
 
 <!doctype html>
@@ -23,6 +32,20 @@ const {
     <meta name="generator" content={Astro.generator} />
     <title>{title} | Restaurantes</title>
     <meta name="description" content={description} />
+    
+    <!-- Open Graph / SEO -->
+    <meta property="og:title" content={`${title} | Restaurantes`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={finalCanonicalURL} />
+    <meta property="og:type" content="website" />
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href={finalCanonicalURL} />
+    
+    <!-- Structured Data (JSON-LD) -->
+    {structuredData && (
+      <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    )}
   </head>
   <body class="min-h-screen flex flex-col bg-base-100 font-sans text-base-content antialiased">
     <Header />
