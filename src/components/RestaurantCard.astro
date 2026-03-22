@@ -1,6 +1,6 @@
 ---
-import type { Restaurant } from "../lib/mock-data";
-import { MOCK_ZONES, MOCK_MALLS } from "../lib/mock-data";
+import type { Restaurant } from "../lib/types";
+import { getZones, getMalls } from "../lib/data";
 
 type Props = {
   restaurant: Restaurant;
@@ -8,11 +8,14 @@ type Props = {
 
 const { restaurant } = Astro.props;
 
+const zones = await getZones();
+const malls = await getMalls();
+
 // Helper to get location names
 function getLocationText(loc: Restaurant["locations"][0]) {
   const parts = [];
-  const zone = MOCK_ZONES.find((z) => z.id === loc.zone_id);
-  const mall = MOCK_MALLS.find((m) => m.id === loc.mall_id);
+  const zone = zones.find((z) => z.id === loc.zone_id);
+  const mall = malls.find((m) => m.id === loc.mall_id);
 
   if (mall) parts.push(mall.name);
   if (zone && !mall) parts.push(zone.name); // only show zone if no mall to avoid clutter, or maybe both?

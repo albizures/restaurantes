@@ -1,86 +1,129 @@
 ---
-import Layout from '../../layouts/Layout.astro';
+import Layout from "../../layouts/Layout.astro";
+import { getRestaurantBySlug, getZones, getMalls } from "../../lib/data";
+import { assert, to } from "../../lib/errors";
 
-// TODO: Replace with actual Supabase fetch logic in Phase 7
 const { slug } = Astro.params;
 export const prerender = false; // Using SSR for now until data exists
 
-const restaurantName = slug ? slug.replace(/-/g, ' ') : '';
-const description = `Descripción del restaurante ${restaurantName} y toda su información relevante aparecerá en esta página.`;
+if (!slug) {
+  return Astro.redirect("/404");
+}
+
+const restaurant = await to(getRestaurantBySlug(slug));
+
+if (!restaurant.ok) {
+  return Astro.redirect("/404");
+}
+
+assert(restaurant.data, "Restaurant not found");
+
+const zones = await getZones();
+const malls = await getMalls();
+
+const restaurantName = restaurant.data.name;
+const description = restaurant.data.description;
 
 const structuredData = [
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    "itemListElement": [
+    itemListElement: [
       {
         "@type": "ListItem",
-        "position": 1,
-        "name": "Inicio",
-        "item": new URL("/", Astro.site ?? Astro.url).toString()
+        position: 1,
+        name: "Inicio",
+        item: new URL("/", Astro.site ?? Astro.url).toString(),
       },
       {
         "@type": "ListItem",
-        "position": 2,
-        "name": "Restaurantes",
-        "item": new URL("/buscar", Astro.site ?? Astro.url).toString()
+        position: 2,
+        name: "Restaurantes",
+        item: new URL("/buscar", Astro.site ?? Astro.url).toString(),
       },
       {
         "@type": "ListItem",
-        "position": 3,
-        "name": restaurantName
-      }
-    ]
+        position: 3,
+        name: restaurantName,
+      },
+    ],
   },
   {
     "@context": "https://schema.org",
     "@type": "Restaurant",
-    "name": restaurantName,
-    "description": description,
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Dirección de prueba 123",
-      "addressLocality": "Ciudad"
-    }
-  }
+    name: restaurantName,
+    description: description,
+    address:
+      restaurant.data.locations.length > 0
+        ? {
+            "@type": "PostalAddress",
+            streetAddress: restaurant.data.locations[0].address,
+            addressLocality: "Ciudad",
+          }
+        : undefined,
+  },
 ];
 ---
 
-<Layout 
-  title={`Restaurante: ${restaurantName}`} 
-  description={description}
-  structuredData={structuredData}
->
+<Layout title={`Restaurante: ${restaurantName}`} description={description} structuredData={structuredData}>
   <div class="breadcrumbs text-sm mb-6 text-base-content/70">
     <ul>
       <li><a href="/">Inicio</a></li>
-      <li>Restaurantes</li>
-      <li>{slug}</li>
+      <li><a href="/buscar">Restaurantes</a></li>
+      <li>{restaurantName}</li>
     </ul>
   </div>
 
   <div class="flex flex-col md:flex-row gap-8">
     <div class="flex-1">
-      <h1 class="text-4xl font-bold mb-4 capitalize">{slug?.replace(/-/g, ' ')}</h1>
+      <h1 class="text-4xl font-bold mb-4">{restaurantName}</h1>
       <p class="text-lg text-base-content/80 mb-6">
-        Descripción del restaurante y toda su información relevante aparecerá en esta página.
+        {description}
       </p>
 
       <div class="flex flex-wrap gap-2 mb-8">
-        <div class="badge badge-primary">Categoría</div>
-        <div class="badge badge-outline">Precio $$$</div>
+        {
+          restaurant.data.tags.map((tag) => (
+            <a
+              href={`/categoria/${tag.slug}`}
+              class="badge badge-primary badge-outline hover:bg-primary hover:text-primary-content transition-colors"
+            >
+              {tag.name}
+            </a>
+          ))
+        }
       </div>
     </div>
-    
+
     <div class="w-full md:w-1/3">
       <div class="card bg-base-200 p-6 rounded-box">
         <h2 class="text-xl font-bold mb-4">Ubicaciones</h2>
         <ul class="space-y-4">
-          <li class="border-b border-base-300 pb-4 last:border-0 last:pb-0">
-            <p class="font-semibold">Sede Principal</p>
-            <p class="text-sm">Dirección de prueba 123, Ciudad</p>
-            <a href="/zona/zona-1" class="text-sm text-primary hover:underline mt-1 inline-block">Zona 1</a>
-          </li>
+          {
+            restaurant.data.locations.map((loc) => {
+              const zone = zones.find((z) => z.id === loc.zone_id);
+              const mall = malls.find((m) => m.id === loc.mall_id);
+              return (
+                <li class="border-b border-base-300 pb-4 last:border-0 last:pb-0">
+                  {mall && <p class="font-semibold">{mall.name}</p>}
+                  <p class="text-sm">{loc.address}</p>
+                  {zone && (
+                    <a
+                      href={`/zona/${zone.slug}`}
+                      class="text-sm text-primary hover:underline mt-1 inline-block"
+                    >
+                      {zone.name}
+                    </a>
+                  )}
+                </li>
+              );
+            })
+          }
+          {
+            restaurant.data.locations.length === 0 && (
+              <li class="text-sm text-base-content/70">No hay ubicaciones registradas.</li>
+            )
+          }
         </ul>
       </div>
     </div>

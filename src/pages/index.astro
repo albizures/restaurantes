@@ -1,6 +1,12 @@
 ---
-export const prerender = true;
 import Layout from '../layouts/Layout.astro';
+import { getTags } from '../lib/data';
+
+export const prerender = false;
+
+const tags = await getTags();
+// Just show a few popular ones on the homepage (e.g., first 4)
+const popularTags = tags.slice(0, 4);
 ---
 
 <Layout title="Inicio">
@@ -22,19 +28,14 @@ import Layout from '../layouts/Layout.astro';
   <section class="mt-12">
     <h2 class="text-2xl font-bold mb-6">Categorías Populares</h2>
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-      <!-- Mocks for now -->
-      <a href="/categoria/italiana" class="card bg-base-200 hover:bg-base-300 transition-colors cursor-pointer text-center py-8 rounded-box">
-        <h3 class="font-semibold">Italiana</h3>
-      </a>
-      <a href="/categoria/asiatica" class="card bg-base-200 hover:bg-base-300 transition-colors cursor-pointer text-center py-8 rounded-box">
-        <h3 class="font-semibold">Asiática</h3>
-      </a>
-      <a href="/categoria/comida-rapida" class="card bg-base-200 hover:bg-base-300 transition-colors cursor-pointer text-center py-8 rounded-box">
-        <h3 class="font-semibold">Comida Rápida</h3>
-      </a>
-      <a href="/categoria/cafes" class="card bg-base-200 hover:bg-base-300 transition-colors cursor-pointer text-center py-8 rounded-box">
-        <h3 class="font-semibold">Cafés</h3>
-      </a>
+      {popularTags.map(tag => (
+        <a href={`/categoria/${tag.slug}`} class="card bg-base-200 hover:bg-base-300 transition-colors cursor-pointer text-center py-8 rounded-box">
+          <h3 class="font-semibold">{tag.name}</h3>
+        </a>
+      ))}
+    </div>
+    <div class="mt-6 text-center">
+      <a href="/categoria" class="btn btn-ghost text-primary">Ver todas las categorías</a>
     </div>
   </section>
 </Layout>

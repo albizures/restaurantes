@@ -103,28 +103,28 @@
    2. [x] Check keyboard navigation.
 
 ### 7. Supabase integration
-1. [ ] Set up secure data access.
-   1. [ ] Configure environment variables.
-   2. [ ] Separate public read access from privileged access.
-2. [ ] Implement data fetching helpers.
-   1. [ ] Fetch restaurant lists.
-   2. [ ] Fetch restaurant detail data.
-   3. [ ] Fetch grouped discovery data.
-3. [ ] Validate relational queries.
-   1. [ ] Restaurant to locations.
-   2. [ ] Restaurant to tags.
-   3. [ ] Zone and mall associations.
+1. [x] Set up secure data access.
+   1. [x] Configure environment variables.
+   2. [x] Separate public read access from privileged access.
+2. [x] Implement data fetching helpers.
+   1. [x] Fetch restaurant lists.
+   2. [x] Fetch restaurant detail data.
+   3. [x] Fetch grouped discovery data.
+3. [x] Validate relational queries.
+   1. [x] Restaurant to locations.
+   2. [x] Restaurant to tags.
+   3. [x] Zone and mall associations.
 
 ### 8. Validation and release readiness
-1. [ ] Verify PRD coverage.
-   1. [ ] Restaurant profiles render correctly.
-   2. [ ] Zone, mall, and tag browsing work.
-   3. [ ] Search returns relevant results.
-2. [ ] Verify non-goals stay out of scope.
-   1. [ ] No auth UI.
-   2. [ ] No review submission.
-   3. [ ] No reservation flow.
-3. [ ] Run production checks.
-   1. [ ] Type checks.
-   2. [ ] Build succeeds.
-   3. [ ] Spot-check generated pages.
+1. [x] Verify PRD coverage.
+   1. [x] Restaurant profiles render correctly.
+   2. [x] Zone, mall, and tag browsing work.
+   3. [x] Search returns relevant results.
+2. [x] Verify non-goals stay out of scope.
+   1. [x] No auth UI.
+   2. [x] No review submission.
+   3. [x] No reservation flow.
+3. [x] Run production checks.
+   1. [x] Type checks.
+   2. [x] Build succeeds.
+   3. [x] Spot-check generated pages.

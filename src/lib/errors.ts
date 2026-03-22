@@ -46,7 +46,7 @@ export function assert(
       console.error(details, message);
     }
     const error = new Error(message);
-    // @ts-expect-error not standard
+
     Error.captureStackTrace?.(error, assert);
     throw error;
   }

@@ -1,38 +1,49 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import RestaurantCard from "../../components/RestaurantCard.astro";
+import { getMalls, getRestaurants } from "../../lib/data";
 
 const { slug } = Astro.params;
 export const prerender = false;
+
+if (!slug) {
+  return Astro.redirect('/404');
+}
+
+const malls = await getMalls();
+const currentMall = malls.find(m => m.slug === slug);
+
+if (!currentMall) {
+  return Astro.redirect('/404');
+}
+
+const allRestaurants = await getRestaurants();
+const restaurantsInMall = allRestaurants.filter(r => r.locations.some(l => l.mall_id === currentMall.id));
 ---
 
-<Layout title={`Restaurantes en ${slug}`}>
+<Layout title={`Restaurantes en ${currentMall.name}`}>
   <div class="breadcrumbs text-sm mb-6 text-base-content/70">
     <ul>
       <li><a href="/">Inicio</a></li>
-      <li><a href="/centros-comerciales">Centros Comerciales</a></li>
-      <li class="capitalize">{slug?.replace(/-/g, " ")}</li>
+      <li><a href="/mall">Centros Comerciales</a></li>
+      <li class="capitalize">{currentMall.name}</li>
     </ul>
   </div>
 
   <div class="mb-8 border-b border-base-200 pb-6">
-    <h1 class="text-4xl font-bold mb-2 capitalize">{slug?.replace(/-/g, " ")}</h1>
+    <h1 class="text-4xl font-bold mb-2 capitalize">{currentMall.name}</h1>
     <p class="text-base-content/70 text-lg">Encuentra los mejores restaurantes en este centro comercial.</p>
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-    <!-- Placeholders -->
-    <a
-      href="/restaurante/ejemplo-mall"
-      class="card bg-base-100 shadow-xl hover:shadow-2xl transition-shadow border border-base-200 overflow-hidden"
-    >
-      <figure class="h-48 bg-base-300 w-full"></figure>
-      <div class="card-body">
-        <h2 class="card-title">Opción en Food Court</h2>
-        <p class="text-sm opacity-80">Rápido, rico y dentro de tu centro comercial favorito.</p>
-        <div class="card-actions justify-end mt-4">
-          <div class="badge badge-outline">Asiática</div>
-        </div>
+    {restaurantsInMall.length > 0 ? (
+      restaurantsInMall.map(restaurant => (
+        <RestaurantCard restaurant={restaurant} />
+      ))
+    ) : (
+      <div class="col-span-full py-12 text-center text-base-content/60">
+        <p>No se encontraron restaurantes en este centro comercial.</p>
       </div>
-    </a>
+    )}
   </div>
 </Layout>

@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import RestaurantCard from "../components/RestaurantCard.astro";
-import { MOCK_RESTAURANTS, MOCK_ZONES, MOCK_MALLS, MOCK_TAGS } from "../lib/mock-data";
+import { getRestaurants, getZones, getMalls, getTags } from "../lib/data";
 
 const query = Astro.url.searchParams.get("q") || "";
 const zoneFilter = Astro.url.searchParams.get("zone") || "";
@@ -11,7 +11,14 @@ const tagFilter = Astro.url.searchParams.get("tag") || "";
 // Determine if we are actively searching/filtering
 const hasSearch = query.length > 0 || zoneFilter !== "" || mallFilter !== "" || tagFilter !== "";
 
-let results = MOCK_RESTAURANTS;
+const [restaurants, zones, malls, tags] = await Promise.all([
+  getRestaurants(),
+  getZones(),
+  getMalls(),
+  getTags()
+]);
+
+let results = restaurants;
 
 if (hasSearch) {
   results = results.filter((restaurant) => {
@@ -72,7 +79,7 @@ const noResults = hasSearch && results.length === 0;
         <select name="zone" class="select select-bordered w-full max-w-xs" onchange="this.form.submit()">
           <option value="">Todas las zonas</option>
           {
-            MOCK_ZONES.map((z) => (
+            zones.map((z) => (
               <option value={z.id} selected={zoneFilter === z.id}>
                 {z.name}
               </option>
@@ -84,7 +91,7 @@ const noResults = hasSearch && results.length === 0;
         <select name="mall" class="select select-bordered w-full max-w-xs" onchange="this.form.submit()">
           <option value="">Todos los malls</option>
           {
-            MOCK_MALLS.map((m) => (
+            malls.map((m) => (
               <option value={m.id} selected={mallFilter === m.id}>
                 {m.name}
               </option>
@@ -96,7 +103,7 @@ const noResults = hasSearch && results.length === 0;
         <select name="tag" class="select select-bordered w-full max-w-xs" onchange="this.form.submit()">
           <option value="">Todas las categorías</option>
           {
-            MOCK_TAGS.map((t) => (
+            tags.map((t) => (
               <option value={t.id} selected={tagFilter === t.id}>
                 {t.name}
               </option>

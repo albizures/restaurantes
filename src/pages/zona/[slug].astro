@@ -1,35 +1,49 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import RestaurantCard from "../../components/RestaurantCard.astro";
+import { getZones, getRestaurants } from "../../lib/data";
 
 const { slug } = Astro.params;
 export const prerender = false;
+
+if (!slug) {
+  return Astro.redirect('/404');
+}
+
+const zones = await getZones();
+const currentZone = zones.find(z => z.slug === slug);
+
+if (!currentZone) {
+  return Astro.redirect('/404');
+}
+
+const allRestaurants = await getRestaurants();
+const restaurantsInZone = allRestaurants.filter(r => r.locations.some(l => l.zone_id === currentZone.id));
 ---
 
-<Layout title={`Restaurantes en ${slug}`}>
+<Layout title={`Restaurantes en ${currentZone.name}`}>
   <div class="breadcrumbs text-sm mb-6 text-base-content/70">
     <ul>
       <li><a href="/">Inicio</a></li>
       <li><a href="/zona">Zonas</a></li>
-      <li class="capitalize">{slug?.replace(/-/g, ' ')}</li>
+      <li class="capitalize">{currentZone.name}</li>
     </ul>
   </div>
 
   <div class="mb-8 border-b border-base-200 pb-6">
-    <h1 class="text-4xl font-bold mb-2 capitalize">{slug?.replace(/-/g, ' ')}</h1>
+    <h1 class="text-4xl font-bold mb-2 capitalize">{currentZone.name}</h1>
     <p class="text-base-content/70 text-lg">Encuentra los mejores restaurantes ubicados en esta zona.</p>
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-    <!-- Restaurant card placeholders -->
-    <a href="/restaurante/ejemplo" class="card bg-base-100 shadow-xl hover:shadow-2xl transition-shadow border border-base-200 overflow-hidden">
-      <figure class="h-48 bg-base-300 w-full"></figure>
-      <div class="card-body">
-        <h2 class="card-title">Restaurante Ejemplo</h2>
-        <p class="text-sm opacity-80">Una breve descripción del lugar y su ambiente.</p>
-        <div class="card-actions justify-end mt-4">
-          <div class="badge badge-outline">Italiana</div>
-        </div>
+    {restaurantsInZone.length > 0 ? (
+      restaurantsInZone.map(restaurant => (
+        <RestaurantCard restaurant={restaurant} />
+      ))
+    ) : (
+      <div class="col-span-full py-12 text-center text-base-content/60">
+        <p>No se encontraron restaurantes en esta zona.</p>
       </div>
-    </a>
+    )}
   </div>
 </Layout>
