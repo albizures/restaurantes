@@ -1,21 +1,182 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import RestaurantCard from "../components/RestaurantCard.astro";
+import { MOCK_RESTAURANTS, MOCK_ZONES, MOCK_MALLS, MOCK_TAGS } from "../lib/mock-data";
 
-// TODO: Fetch search results from Supabase based on query param
+const query = Astro.url.searchParams.get("q") || "";
+const zoneFilter = Astro.url.searchParams.get("zone") || "";
+const mallFilter = Astro.url.searchParams.get("mall") || "";
+const tagFilter = Astro.url.searchParams.get("tag") || "";
+
+// Determine if we are actively searching/filtering
+const hasSearch = query.length > 0 || zoneFilter !== "" || mallFilter !== "" || tagFilter !== "";
+
+let results = MOCK_RESTAURANTS;
+
+if (hasSearch) {
+  results = results.filter((restaurant) => {
+    // 1. Text Search (name, description, tags)
+    let textMatch = true;
+    if (query) {
+      const qLower = query.toLowerCase();
+      const inName = restaurant.name.toLowerCase().includes(qLower);
+      const inDesc = restaurant.description.toLowerCase().includes(qLower);
+      const inTags = restaurant.tags.some((t) => t.name.toLowerCase().includes(qLower));
+      textMatch = inName || inDesc || inTags;
+    }
+
+    // 2. Zone Filter
+    let zoneMatch = true;
+    if (zoneFilter) {
+      zoneMatch = restaurant.locations.some((loc) => loc.zone_id === zoneFilter);
+    }
+
+    // 3. Mall Filter
+    let mallMatch = true;
+    if (mallFilter) {
+      mallMatch = restaurant.locations.some((loc) => loc.mall_id === mallFilter);
+    }
+
+    // 4. Tag Filter
+    let tagMatch = true;
+    if (tagFilter) {
+      tagMatch = restaurant.tags.some((t) => t.id === tagFilter);
+    }
+
+    return textMatch && zoneMatch && mallMatch && tagMatch;
+  });
+}
+
+const hasResults = hasSearch && results.length > 0;
+const noResults = hasSearch && results.length === 0;
 ---
 
 <Layout title="Buscar Restaurantes">
-  <div class="mb-8">
-    <h1 class="text-3xl font-bold mb-4">Buscar</h1>
-    <form class="flex gap-2 w-full max-w-2xl" action="/buscar" method="GET">
-      <input type="text" name="q" placeholder="Buscar por nombre, palabra clave, o categoría..." class="input input-bordered w-full" />
-      <button type="submit" class="btn btn-primary">Buscar</button>
+  <div class="mb-8 bg-base-200 p-6 rounded-box shadow-sm">
+    <h1 class="text-3xl font-bold mb-6">Encuentra tu próximo plato</h1>
+
+    <form class="flex flex-col gap-4 w-full" action="/buscar" method="GET">
+      <div class="flex gap-2 w-full">
+        <input
+          type="text"
+          name="q"
+          value={query}
+          placeholder="Buscar por nombre, palabra clave, o categoría..."
+          class="input input-bordered w-full"
+        />
+        <button type="submit" class="btn btn-primary px-8">Buscar</button>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4">
+        <!-- Zone Filter -->
+        <select name="zone" class="select select-bordered w-full max-w-xs" onchange="this.form.submit()">
+          <option value="">Todas las zonas</option>
+          {
+            MOCK_ZONES.map((z) => (
+              <option value={z.id} selected={zoneFilter === z.id}>
+                {z.name}
+              </option>
+            ))
+          }
+        </select>
+
+        <!-- Mall Filter -->
+        <select name="mall" class="select select-bordered w-full max-w-xs" onchange="this.form.submit()">
+          <option value="">Todos los malls</option>
+          {
+            MOCK_MALLS.map((m) => (
+              <option value={m.id} selected={mallFilter === m.id}>
+                {m.name}
+              </option>
+            ))
+          }
+        </select>
+
+        <!-- Tag Filter -->
+        <select name="tag" class="select select-bordered w-full max-w-xs" onchange="this.form.submit()">
+          <option value="">Todas las categorías</option>
+          {
+            MOCK_TAGS.map((t) => (
+              <option value={t.id} selected={tagFilter === t.id}>
+                {t.name}
+              </option>
+            ))
+          }
+        </select>
+
+        {
+          hasSearch && (
+            <a href="/buscar" class="btn btn-ghost text-base-content/70 self-end sm:self-center mt-2 sm:mt-0">
+              Limpiar Filtros
+            </a>
+          )
+        }
+      </div>
     </form>
   </div>
 
   <section>
-    <div class="py-12 text-center text-base-content/60">
-      <p>Resultados de búsqueda aparecerán aquí.</p>
-    </div>
+    {
+      !hasSearch && (
+        <div class="py-16 text-center text-base-content/60 bg-base-100 rounded-box border border-base-200 border-dashed">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-12 w-12 mx-auto mb-4 opacity-50"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+            />
+          </svg>
+          <p class="text-lg">Usa el buscador o los filtros arriba para encontrar restaurantes.</p>
+        </div>
+      )
+    }
+    {
+      hasResults && (
+        <div>
+          <h2 class="text-xl font-semibold mb-6">
+            {results.length} {results.length === 1 ? "resultado encontrado" : "resultados encontrados"}
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {results.map((restaurant) => (
+              <RestaurantCard restaurant={restaurant} />
+            ))}
+          </div>
+        </div>
+      )
+    }
+    {
+      noResults && (
+        <div class="py-16 text-center text-base-content/60 bg-base-100 rounded-box border border-base-200">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-12 w-12 mx-auto mb-4 opacity-50 text-warning"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
+          </svg>
+          <p class="text-lg font-medium text-base-content">
+            No encontramos restaurantes que coincidan con tu búsqueda.
+          </p>
+          <p class="mt-2">Intenta usar términos más generales o eliminar algunos filtros.</p>
+          <a href="/buscar" class="btn btn-outline btn-sm mt-6">
+            Limpiar Búsqueda
+          </a>
+        </div>
+      )
+    }
   </section>
 </Layout>

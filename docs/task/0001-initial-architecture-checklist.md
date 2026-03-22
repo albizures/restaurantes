@@ -66,18 +66,18 @@
    3. [x] Browse/search entry points.
 
 ### 4. Search and discovery
-1. [ ] Implement global search UI.
-   1. [ ] Search input component.
-   2. [ ] Search results state.
-   3. [ ] Empty and no-result states.
-2. [ ] Implement search behavior.
-   1. [ ] Match by restaurant name.
-   2. [ ] Match by keywords in descriptions.
-   3. [ ] Match by tags.
-3. [ ] Implement browse filters.
-   1. [ ] Zone filter.
-   2. [ ] Mall filter.
-   3. [ ] Tag filter.
+1. [x] Implement global search UI.
+   1. [x] Search input component.
+   2. [x] Search results state.
+   3. [x] Empty and no-result states.
+2. [x] Implement search behavior.
+   1. [x] Match by restaurant name.
+   2. [x] Match by keywords in descriptions.
+   3. [x] Match by tags.
+3. [x] Implement browse filters.
+   1. [x] Zone filter.
+   2. [x] Mall filter.
+   3. [x] Tag filter.
 
 ### 5. SEO and content quality
 1. [ ] Add page-level metadata.

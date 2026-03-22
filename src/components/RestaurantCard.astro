@@ -1,0 +1,59 @@
+---
+import type { Restaurant } from "../lib/mock-data";
+import { MOCK_ZONES, MOCK_MALLS } from "../lib/mock-data";
+
+type Props = {
+  restaurant: Restaurant;
+};
+
+const { restaurant } = Astro.props;
+
+// Helper to get location names
+function getLocationText(loc: Restaurant["locations"][0]) {
+  const parts = [];
+  const zone = MOCK_ZONES.find((z) => z.id === loc.zone_id);
+  const mall = MOCK_MALLS.find((m) => m.id === loc.mall_id);
+
+  if (mall) parts.push(mall.name);
+  if (zone && !mall) parts.push(zone.name); // only show zone if no mall to avoid clutter, or maybe both?
+
+  if (parts.length === 0) return "Ubicación desconocida";
+  return parts.join(", ");
+}
+---
+
+<div class="card bg-base-100 shadow-md border border-base-200">
+  <div class="card-body">
+    <h2 class="card-title">
+      <a href={`/restaurante/${restaurant.slug}`} class="hover:text-primary transition-colors">
+        {restaurant.name}
+      </a>
+    </h2>
+    <p class="text-sm text-base-content/70 mb-2">{restaurant.description}</p>
+
+    <div class="flex flex-wrap gap-1 mb-4">
+      {
+        restaurant.tags.map((tag) => (
+          <span class="badge badge-secondary badge-outline badge-sm">{tag.name}</span>
+        ))
+      }
+    </div>
+
+    <div class="text-xs text-base-content/60">
+      <div class="font-medium mb-1">Ubicaciones:</div>
+      <ul class="list-disc list-inside">
+        {
+          restaurant.locations.map((loc) => (
+            <li>
+              {getLocationText(loc)} - <span class="opacity-70">{loc.address}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="card-actions justify-end mt-4">
+      <a href={`/restaurante/${restaurant.slug}`} class="btn btn-sm btn-primary">Ver Detalles</a>
+    </div>
+  </div>
+</div>
