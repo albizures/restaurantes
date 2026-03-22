@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "skills": {
+    "daisyui-5": {
+      "source": "nenorrell/skills",
+      "sourceType": "github",
+      "computedHash": "f8f9ede7e46dc79ad3b247f49e992d3cd50ac547124094b6a89ee812e4f5c760"
+    },
+    "supabase-postgres-best-practices": {
+      "source": "supabase/agent-skills",
+      "sourceType": "github",
+      "computedHash": "9c87c315aed143ee3b34bec8117100f5035e0df09e6b23e1ecc772cff434c9ad"
+    }
+  }
+}
