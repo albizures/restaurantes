@@ -16,13 +16,15 @@ const malls = await getMalls();
   </div>
 
   <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-    {malls.map(mall => (
-      <a
-        href={`/mall/${mall.slug}`}
-        class="card bg-base-200 hover:bg-base-300 transition-colors cursor-pointer p-6 rounded-box text-center shadow-sm"
-      >
-        <h2 class="text-xl font-bold mb-2">{mall.name}</h2>
-      </a>
-    ))}
+    {
+      malls.map((mall) => (
+        <a
+          href={`/centros-comerciales/${mall.slug}`}
+          class="card bg-base-200 hover:bg-base-300 transition-colors cursor-pointer p-6 rounded-box text-center shadow-sm"
+        >
+          <h2 class="text-xl font-bold mb-2">{mall.name}</h2>
+        </a>
+      ))
+    }
   </div>
 </Layout>
