@@ -1,0 +1,26 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Zonas">
+  <div class="mb-8 border-b border-base-200 pb-6">
+    <h1 class="text-4xl font-bold mb-2">Explorar por Zona</h1>
+    <p class="text-base-content/70 text-lg">Descubre restaurantes en diferentes sectores de la ciudad.</p>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+    <!-- Placeholders -->
+    <a href="/zona/zona-1" class="card bg-base-200 hover:bg-base-300 transition-colors cursor-pointer p-6 rounded-box text-center shadow-sm">
+      <h2 class="text-xl font-bold mb-2">Zona 1</h2>
+      <p class="text-sm opacity-70">12 restaurantes</p>
+    </a>
+    <a href="/zona/zona-4" class="card bg-base-200 hover:bg-base-300 transition-colors cursor-pointer p-6 rounded-box text-center shadow-sm">
+      <h2 class="text-xl font-bold mb-2">Zona 4</h2>
+      <p class="text-sm opacity-70">8 restaurantes</p>
+    </a>
+    <a href="/zona/carretera-el-salvador" class="card bg-base-200 hover:bg-base-300 transition-colors cursor-pointer p-6 rounded-box text-center shadow-sm">
+      <h2 class="text-xl font-bold mb-2">Carretera a El Salvador</h2>
+      <p class="text-sm opacity-70">20 restaurantes</p>
+    </a>
+  </div>
+</Layout>

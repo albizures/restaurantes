@@ -1,0 +1,25 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Categorías">
+  <div class="mb-8 border-b border-base-200 pb-6">
+    <h1 class="text-4xl font-bold mb-2">Categorías de Restaurantes</h1>
+    <p class="text-base-content/70 text-lg">Explora restaurantes por tipo de comida, ambiente o presupuesto.</p>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+    <a href="/categoria/italiana" class="card bg-base-200 hover:bg-base-300 transition-colors cursor-pointer p-6 rounded-box text-center shadow-sm">
+      <h2 class="text-xl font-bold mb-2">Italiana</h2>
+      <p class="text-sm opacity-70">10 restaurantes</p>
+    </a>
+    <a href="/categoria/mariscos" class="card bg-base-200 hover:bg-base-300 transition-colors cursor-pointer p-6 rounded-box text-center shadow-sm">
+      <h2 class="text-xl font-bold mb-2">Mariscos</h2>
+      <p class="text-sm opacity-70">5 restaurantes</p>
+    </a>
+    <a href="/categoria/desayunos" class="card bg-base-200 hover:bg-base-300 transition-colors cursor-pointer p-6 rounded-box text-center shadow-sm">
+      <h2 class="text-xl font-bold mb-2">Desayunos</h2>
+      <p class="text-sm opacity-70">18 restaurantes</p>
+    </a>
+  </div>
+</Layout>

@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// TODO: Fetch search results from Supabase based on query param
+---
+
+<Layout title="Buscar Restaurantes">
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold mb-4">Buscar</h1>
+    <form class="flex gap-2 w-full max-w-2xl" action="/buscar" method="GET">
+      <input type="text" name="q" placeholder="Buscar por nombre, palabra clave, o categoría..." class="input input-bordered w-full" />
+      <button type="submit" class="btn btn-primary">Buscar</button>
+    </form>
+  </div>
+
+  <section>
+    <div class="py-12 text-center text-base-content/60">
+      <p>Resultados de búsqueda aparecerán aquí.</p>
+    </div>
+  </section>
+</Layout>

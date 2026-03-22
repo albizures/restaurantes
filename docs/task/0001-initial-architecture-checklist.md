@@ -49,21 +49,21 @@
    4. [x] Locations.
 
 ### 3. Page and route architecture
-1. [ ] Create core public routes.
-   1. [ ] Home page.
-   2. [ ] Restaurant detail page.
-   3. [ ] Zone listing pages.
-   4. [ ] Mall listing pages.
-   5. [ ] Tag listing pages.
-2. [ ] Define route parameters and slugs.
-   1. [ ] Restaurant slug strategy.
-   2. [ ] Zone slug strategy.
-   3. [ ] Mall slug strategy.
-   4. [ ] Tag slug strategy.
-3. [ ] Add shared layouts and navigation.
-   1. [ ] Global header.
-   2. [ ] Global footer.
-   3. [ ] Browse/search entry points.
+1. [x] Create core public routes.
+   1. [x] Home page.
+   2. [x] Restaurant detail page.
+   3. [x] Zone listing pages.
+   4. [x] Mall listing pages.
+   5. [x] Tag listing pages.
+2. [x] Define route parameters and slugs.
+   1. [x] Restaurant slug strategy.
+   2. [x] Zone slug strategy.
+   3. [x] Mall slug strategy.
+   4. [x] Tag slug strategy.
+3. [x] Add shared layouts and navigation.
+   1. [x] Global header.
+   2. [x] Global footer.
+   3. [x] Browse/search entry points.
 
 ### 4. Search and discovery
 1. [ ] Implement global search UI.

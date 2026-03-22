@@ -17,6 +17,7 @@
     "tailwindcss": "^4.2.2"
   },
   "devDependencies": {
+    "@astrojs/node": "^10.0.3",
     "daisyui": "^5.5.19"
   }
 }
