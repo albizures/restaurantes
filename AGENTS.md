@@ -56,7 +56,7 @@ pnpm exec vitest run src/path/to/component.test.ts
 - **Component Props**: Define Props for Astro components in the frontmatter explicitly using TypeScript interfaces.
   ```astro
   ---
-  interface Props {
+  type Props = {
     title: string;
     description?: string;
   }
@@ -105,6 +105,6 @@ pnpm exec vitest run src/path/to/component.test.ts
 - **Atomic Changes**: Keep PRs or task implementations focused. Don't mix formatting changes with logic updates.
 - **Read First, Edit Later**: Always use your reading tools to analyze existing patterns in related files before creating new code.
 - **Verify**: Before concluding a task, run `pnpm run build` to ensure no syntax errors or strict-mode violations were introduced.
-
+- **Git**: Don't make commits
 ---
 *End of AGENTS.md*
