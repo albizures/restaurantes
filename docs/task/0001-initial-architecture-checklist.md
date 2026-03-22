@@ -1,35 +1,35 @@
 # Task 0001: Initial Architecture Checklist
 
 ## PRD Alignment
-1. [ ] Confirm V1 scope is read-only and public.
-   1. [ ] No user accounts, sessions, favorites, reviews, or reservations.
-   2. [ ] No write flows for public users.
-2. [ ] Confirm core content types required by the PRD.
-   1. [ ] Restaurant profiles.
-   2. [ ] Multiple physical locations per restaurant.
-   3. [ ] Tags for cuisine, price range, and dietary attributes.
-   4. [ ] Discovery by zones and malls.
-   5. [ ] Global search by name, keyword, and tag.
-3. [ ] Confirm out-of-scope items are excluded from V1.
-   1. [ ] Reviews and ratings.
-   2. [ ] Detailed menus.
-   3. [ ] Reservations and delivery links.
-   4. [ ] User favorites and accounts.
+1. [x] Confirm V1 scope is read-only and public.
+   1. [x] No user accounts, sessions, favorites, reviews, or reservations.
+   2. [x] No write flows for public users.
+2. [x] Confirm core content types required by the PRD.
+   1. [x] Restaurant profiles.
+   2. [x] Multiple physical locations per restaurant.
+   3. [x] Tags for cuisine, price range, and dietary attributes.
+   4. [x] Discovery by zones and malls.
+   5. [x] Global search by name, keyword, and tag.
+3. [x] Confirm out-of-scope items are excluded from V1.
+   1. [x] Reviews and ratings.
+   2. [x] Detailed menus.
+   3. [x] Reservations and delivery links.
+   4. [x] User favorites and accounts.
 
 ## Implementation Checklist
 
 ### 1. Project foundation
-1. [ ] Set up Astro project structure.
-   1. [ ] Confirm routes live in `src/pages/`.
-   2. [ ] Confirm reusable UI lives in `src/components/`.
-   3. [ ] Confirm shared layouts live in `src/layouts/`.
-2. [ ] Configure Tailwind CSS v4 and daisyUI.
-   1. [ ] Verify global stylesheet entry point.
-   2. [ ] Confirm daisyUI component classes are available.
-   3. [ ] Establish base design tokens and spacing scale.
-3. [ ] Establish content/data conventions.
-   1. [ ] Define naming rules for restaurants, zones, malls, and tags.
-   2. [ ] Decide where relational data will live and how it will be queried.
+1. [x] Set up Astro project structure.
+   1. [x] Confirm routes live in `src/pages/`.
+   2. [x] Confirm reusable UI lives in `src/components/`.
+   3. [x] Confirm shared layouts live in `src/layouts/`.
+2. [x] Configure Tailwind CSS v4 and daisyUI.
+   1. [x] Verify global stylesheet entry point.
+   2. [x] Confirm daisyUI component classes are available.
+   3. [x] Establish base design tokens and spacing scale.
+3. [x] Establish content/data conventions.
+   1. [x] Define naming rules for restaurants, zones, malls, and tags.
+   2. [x] Decide where relational data will live and how it will be queried.
 
 ### 2. Data model and content structure
 1. [ ] Design the relational schema in Supabase/PostgreSQL.
