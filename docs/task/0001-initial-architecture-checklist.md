@@ -1,0 +1,130 @@
+# Task 0001: Initial Architecture Checklist
+
+## PRD Alignment
+1. [ ] Confirm V1 scope is read-only and public.
+   1. [ ] No user accounts, sessions, favorites, reviews, or reservations.
+   2. [ ] No write flows for public users.
+2. [ ] Confirm core content types required by the PRD.
+   1. [ ] Restaurant profiles.
+   2. [ ] Multiple physical locations per restaurant.
+   3. [ ] Tags for cuisine, price range, and dietary attributes.
+   4. [ ] Discovery by zones and malls.
+   5. [ ] Global search by name, keyword, and tag.
+3. [ ] Confirm out-of-scope items are excluded from V1.
+   1. [ ] Reviews and ratings.
+   2. [ ] Detailed menus.
+   3. [ ] Reservations and delivery links.
+   4. [ ] User favorites and accounts.
+
+## Implementation Checklist
+
+### 1. Project foundation
+1. [ ] Set up Astro project structure.
+   1. [ ] Confirm routes live in `src/pages/`.
+   2. [ ] Confirm reusable UI lives in `src/components/`.
+   3. [ ] Confirm shared layouts live in `src/layouts/`.
+2. [ ] Configure Tailwind CSS v4 and daisyUI.
+   1. [ ] Verify global stylesheet entry point.
+   2. [ ] Confirm daisyUI component classes are available.
+   3. [ ] Establish base design tokens and spacing scale.
+3. [ ] Establish content/data conventions.
+   1. [ ] Define naming rules for restaurants, zones, malls, and tags.
+   2. [ ] Decide where relational data will live and how it will be queried.
+
+### 2. Data model and content structure
+1. [ ] Design the relational schema in Supabase/PostgreSQL.
+   1. [ ] Create `restaurants` table.
+   2. [ ] Create `locations` table with restaurant linkage.
+   3. [ ] Create `tags` table.
+   4. [ ] Create join table(s) for many-to-many relationships.
+2. [ ] Model PRD discovery dimensions.
+   1. [ ] Support zone-based grouping.
+   2. [ ] Support mall-based grouping.
+   3. [ ] Support tag-based filtering.
+   4. [ ] Support searchable restaurant names and descriptions.
+3. [ ] Define content fields for restaurant profiles.
+   1. [ ] Name.
+   2. [ ] Description.
+   3. [ ] Tags.
+   4. [ ] Locations.
+
+### 3. Page and route architecture
+1. [ ] Create core public routes.
+   1. [ ] Home page.
+   2. [ ] Restaurant detail page.
+   3. [ ] Zone listing pages.
+   4. [ ] Mall listing pages.
+   5. [ ] Tag listing pages.
+2. [ ] Define route parameters and slugs.
+   1. [ ] Restaurant slug strategy.
+   2. [ ] Zone slug strategy.
+   3. [ ] Mall slug strategy.
+   4. [ ] Tag slug strategy.
+3. [ ] Add shared layouts and navigation.
+   1. [ ] Global header.
+   2. [ ] Global footer.
+   3. [ ] Browse/search entry points.
+
+### 4. Search and discovery
+1. [ ] Implement global search UI.
+   1. [ ] Search input component.
+   2. [ ] Search results state.
+   3. [ ] Empty and no-result states.
+2. [ ] Implement search behavior.
+   1. [ ] Match by restaurant name.
+   2. [ ] Match by keywords in descriptions.
+   3. [ ] Match by tags.
+3. [ ] Implement browse filters.
+   1. [ ] Zone filter.
+   2. [ ] Mall filter.
+   3. [ ] Tag filter.
+
+### 5. SEO and content quality
+1. [ ] Add page-level metadata.
+   1. [ ] Title tags.
+   2. [ ] Meta descriptions.
+   3. [ ] Canonical URLs.
+2. [ ] Add structured data where relevant.
+   1. [ ] Restaurant schema.
+   2. [ ] Breadcrumb schema.
+3. [ ] Ensure indexable discovery pages.
+   1. [ ] Generate crawlable links for all major collections.
+   2. [ ] Avoid JS-only routing for core content.
+
+### 6. Performance and delivery
+1. [ ] Prefer static generation for V1 pages.
+   1. [ ] Pre-render content-heavy routes when possible.
+   2. [ ] Keep JavaScript minimal.
+2. [ ] Optimize media and page weight.
+   1. [ ] Use appropriately sized images.
+   2. [ ] Avoid unnecessary client-side libraries.
+3. [ ] Validate fast first load and accessibility.
+   1. [ ] Check semantic HTML.
+   2. [ ] Check keyboard navigation.
+
+### 7. Supabase integration
+1. [ ] Set up secure data access.
+   1. [ ] Configure environment variables.
+   2. [ ] Separate public read access from privileged access.
+2. [ ] Implement data fetching helpers.
+   1. [ ] Fetch restaurant lists.
+   2. [ ] Fetch restaurant detail data.
+   3. [ ] Fetch grouped discovery data.
+3. [ ] Validate relational queries.
+   1. [ ] Restaurant to locations.
+   2. [ ] Restaurant to tags.
+   3. [ ] Zone and mall associations.
+
+### 8. Validation and release readiness
+1. [ ] Verify PRD coverage.
+   1. [ ] Restaurant profiles render correctly.
+   2. [ ] Zone, mall, and tag browsing work.
+   3. [ ] Search returns relevant results.
+2. [ ] Verify non-goals stay out of scope.
+   1. [ ] No auth UI.
+   2. [ ] No review submission.
+   3. [ ] No reservation flow.
+3. [ ] Run production checks.
+   1. [ ] Type checks.
+   2. [ ] Build succeeds.
+   3. [ ] Spot-check generated pages.
