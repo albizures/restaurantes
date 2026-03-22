@@ -32,21 +32,21 @@
    2. [x] Decide where relational data will live and how it will be queried.
 
 ### 2. Data model and content structure
-1. [ ] Design the relational schema in Supabase/PostgreSQL.
-   1. [ ] Create `restaurants` table.
-   2. [ ] Create `locations` table with restaurant linkage.
-   3. [ ] Create `tags` table.
-   4. [ ] Create join table(s) for many-to-many relationships.
-2. [ ] Model PRD discovery dimensions.
-   1. [ ] Support zone-based grouping.
-   2. [ ] Support mall-based grouping.
-   3. [ ] Support tag-based filtering.
-   4. [ ] Support searchable restaurant names and descriptions.
-3. [ ] Define content fields for restaurant profiles.
-   1. [ ] Name.
-   2. [ ] Description.
-   3. [ ] Tags.
-   4. [ ] Locations.
+1. [x] Design the relational schema in Supabase/PostgreSQL.
+   1. [x] Create `restaurants` table.
+   2. [x] Create `locations` table with restaurant linkage.
+   3. [x] Create `tags` table.
+   4. [x] Create join table(s) for many-to-many relationships.
+2. [x] Model PRD discovery dimensions.
+   1. [x] Support zone-based grouping.
+   2. [x] Support mall-based grouping.
+   3. [x] Support tag-based filtering.
+   4. [x] Support searchable restaurant names and descriptions.
+3. [x] Define content fields for restaurant profiles.
+   1. [x] Name.
+   2. [x] Description.
+   3. [x] Tags.
+   4. [x] Locations.
 
 ### 3. Page and route architecture
 1. [ ] Create core public routes.
