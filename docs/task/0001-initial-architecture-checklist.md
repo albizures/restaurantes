@@ -92,15 +92,15 @@
    2. [x] Avoid JS-only routing for core content.
 
 ### 6. Performance and delivery
-1. [ ] Prefer static generation for V1 pages.
-   1. [ ] Pre-render content-heavy routes when possible.
-   2. [ ] Keep JavaScript minimal.
-2. [ ] Optimize media and page weight.
-   1. [ ] Use appropriately sized images.
-   2. [ ] Avoid unnecessary client-side libraries.
-3. [ ] Validate fast first load and accessibility.
-   1. [ ] Check semantic HTML.
-   2. [ ] Check keyboard navigation.
+1. [x] Prefer static generation for V1 pages.
+   1. [x] Pre-render content-heavy routes when possible.
+   2. [x] Keep JavaScript minimal.
+2. [x] Optimize media and page weight.
+   1. [x] Use appropriately sized images.
+   2. [x] Avoid unnecessary client-side libraries.
+3. [x] Validate fast first load and accessibility.
+   1. [x] Check semantic HTML.
+   2. [x] Check keyboard navigation.
 
 ### 7. Supabase integration
 1. [ ] Set up secure data access.
